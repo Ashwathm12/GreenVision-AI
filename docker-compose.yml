@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/models
+      - ./review:/app/review
+    environment:
+      - MODELS_DIR=/models
+      - MODEL_CONFIG_PATH=/models/config.yaml
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_PROXY_TARGET=http://backend:8000
+      - VITE_HTTPS=true
+    depends_on:
+      - backend
+    restart: unless-stopped

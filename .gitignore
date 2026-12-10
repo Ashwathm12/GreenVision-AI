@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+
+# Local runtime artifacts
+review/
+training/runs/
+training/sample_data/
+training/mlruns/
+mlruns/
+*.db
+*.sqlite
+*.pt
+!models/config.yaml

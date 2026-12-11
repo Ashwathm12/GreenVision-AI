@@ -8,8 +8,10 @@ import {
 } from "lucide-react";
 
 const LIGHTING_BADGE_STYLES = {
-  low: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300",
-  normal: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300",
+  low:
+    "bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300",
+  normal:
+    "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300",
   high: "bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300",
 };
 
@@ -66,7 +68,7 @@ export default function ResultsPanel({ result, loading, error }) {
             No detection run yet
           </p>
           <p className="mt-1 max-w-xs text-xs text-slate-400 dark:text-slate-500">
-            Upload an image and click &ldquo;Run Pest Detection&rdquo; to inspect annotated bounding
+            Upload an image to run a multi-model scan and inspect annotated
             boxes, lighting classification, and confidence scores.
           </p>
         </div>
@@ -93,7 +95,8 @@ export default function ResultsPanel({ result, loading, error }) {
               <div className="mt-1.5 flex items-center gap-2">
                 <span
                   className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
-                    LIGHTING_BADGE_STYLES[result.lighting_label] || LIGHTING_BADGE_STYLES.normal
+                    LIGHTING_BADGE_STYLES[result.lighting_label] ||
+                    LIGHTING_BADGE_STYLES.normal
                   }`}
                 >
                   {result.lighting_label}
@@ -111,7 +114,9 @@ export default function ResultsPanel({ result, loading, error }) {
               </div>
               <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">
                 {result.inference_ms.toFixed(1)}
-                <span className="ml-1 text-xs font-normal text-slate-500">ms</span>
+                <span className="ml-1 text-xs font-normal text-slate-500">
+                  ms
+                </span>
               </p>
             </div>
           </div>
@@ -120,19 +125,28 @@ export default function ResultsPanel({ result, loading, error }) {
             <img
               src={`data:image/png;base64,${result.annotated_image}`}
               alt="Annotated detection result"
-              className="max-h-96 w-full object-contain"
+              className="max-h-[520px] w-full object-contain"
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span>
-              Model: <strong className="text-slate-700 dark:text-slate-200">{result.model_label}</strong>
-              {result.using_placeholder ? " (IP102 pest fallback weights)" : ""}
+              Model:{" "}
+              <strong className="text-slate-700 dark:text-slate-200">
+                {result.model_label}
+              </strong>
+              {result.using_placeholder ? " (public fallback weights)" : ""}
             </span>
             <span>
-              Resized input: {result.image_width} &times; {result.image_height}px
+              Resized input: {result.image_width} &times;{" "}
+              {result.image_height}px
             </span>
           </div>
+          {result.models_used?.length > 0 && (
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Models checked: {result.models_used.join(", ")}
+            </p>
+          )}
 
           {result.using_placeholder && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
@@ -142,53 +156,65 @@ export default function ResultsPanel({ result, loading, error }) {
           )}
 
           <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
-            {result.detections.length === 0 ? (
-              <div className="bg-slate-50 px-4 py-5 text-center text-sm text-slate-600 dark:bg-slate-800/40 dark:text-slate-300">
-                {result.using_placeholder
-                  ? `No ${result.model === "beetle" ? "beetle" : "pest"} boxes passed the current threshold. This fallback result does not confirm that the image is pest-free. Try a closer, sharper crop or use weights trained for these pest classes.`
-                  : "No detections passed the confidence threshold. Lower the slider to search for weaker candidates, or check that these pest classes are present in the model's training data."}
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
-                    <tr>
-                      <th className="px-4 py-2.5 font-semibold">Class</th>
-                      <th className="px-4 py-2.5 font-semibold">Confidence</th>
-                      <th className="px-4 py-2.5 font-semibold">Bounding Box (xyxy)</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                    {result.detections.map((det, idx) => (
-                      <tr
-                        key={`${det.class_name}-${idx}`}
-                        className="bg-white dark:bg-slate-900"
-                      >
-                        <td className="px-4 py-2.5 font-medium capitalize text-slate-900 dark:text-slate-100">
-                          {det.class_name}
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <div className="flex items-center gap-2">
-                            <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-                              <div
-                                className="h-full rounded-full bg-emerald-500"
-                                style={{ width: `${Math.min(100, det.confidence * 100)}%` }}
-                              />
-                            </div>
-                            <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">
-                              {(det.confidence * 100).toFixed(1)}%
-                            </span>
-                          </div>
-                        </td>
-                        <td className="px-4 py-2.5 font-mono text-xs text-slate-500 dark:text-slate-400">
-                          [{det.box.map((n) => Math.round(n)).join(", ")}]
-                        </td>
+            {result.detections.length === 0
+              ? (
+                <div className="bg-slate-50 px-4 py-5 text-center text-sm text-slate-600 dark:bg-slate-800/40 dark:text-slate-300">
+                  {result.using_placeholder
+                    ? `No ${
+                      result.model === "beetle" ? "beetle" : "pest"
+                    } boxes passed the current threshold. This fallback result does not confirm that the image is pest-free. Try a closer, sharper crop or use weights trained for these pest classes.`
+                    : "No detections passed the confidence threshold. Lower it with the minus button to include weaker candidates, or check that these pest classes are present in the model's training data."}
+                </div>
+              )
+              : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
+                      <tr>
+                        <th className="px-4 py-2.5 font-semibold">Class</th>
+                        <th className="px-4 py-2.5 font-semibold">
+                          Confidence
+                        </th>
+                        <th className="px-4 py-2.5 font-semibold">
+                          Bounding Box (xyxy)
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                      {result.detections.map((det, idx) => (
+                        <tr
+                          key={`${det.class_name}-${idx}`}
+                          className="bg-white dark:bg-slate-900"
+                        >
+                          <td className="px-4 py-2.5 font-medium capitalize text-slate-900 dark:text-slate-100">
+                            {det.class_name}
+                          </td>
+                          <td className="px-4 py-2.5">
+                            <div className="flex items-center gap-2">
+                              <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+                                <div
+                                  className="h-full rounded-full bg-emerald-500"
+                                  style={{
+                                    width: `${
+                                      Math.min(100, det.confidence * 100)
+                                    }%`,
+                                  }}
+                                />
+                              </div>
+                              <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                {(det.confidence * 100).toFixed(1)}%
+                              </span>
+                            </div>
+                          </td>
+                          <td className="px-4 py-2.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+                            [{det.box.map((n) => Math.round(n)).join(", ")}]
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
           </div>
         </div>
       )}

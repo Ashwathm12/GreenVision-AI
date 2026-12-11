@@ -11,11 +11,13 @@ dist/
 
 # Local runtime artifacts
 review/
+data/
 training/runs/
 training/sample_data/
 training/mlruns/
 mlruns/
 *.db
 *.sqlite
+*.sqlite3
 *.pt
 !models/config.yaml

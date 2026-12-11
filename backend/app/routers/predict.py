@@ -60,6 +60,8 @@ async def predict(
     raw_bytes = await _read_upload_bytes(file)
 
     try:
+        if model == "ensemble":
+            return detector.predict_all(raw_bytes=raw_bytes, conf=conf)
         return detector.predict(raw_bytes=raw_bytes, model_key=model, conf=conf)
     except UnknownModelError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc

@@ -39,7 +39,7 @@ pest dect/
 │   │   ├── routers/
 │   │   │   └── predict.py      # /health, /models, /predict endpoints
 │   │   └── services/
-│   │       └── detector.py     # Preprocessing (640px), lighting check, YOLO11 inference
+│   │       └── detector.py     # Image preprocessing, lighting check, multi-model inference
 │   └── tests/
 │       └── test_predict.py     # Pytest tests for /predict
 └── frontend/
@@ -75,6 +75,12 @@ py run.py
 The launcher creates `backend/.venv` and installs backend requirements on first run, then starts FastAPI and Vite together. It uses npm when available and falls back to Deno. With Node/npm, open `https://localhost:5173`; with Deno fallback, open `http://localhost:5173`. The API docs are at `http://localhost:8000/docs`. Press **Ctrl+C** in the same terminal to stop both services. On first startup, it downloads and verifies the default beetle detector and the IP102 fallback if those weights are absent.
 
 Install Python 3.11 or later and either Node.js 20+ (npm) or Deno 2+ before running the launcher. Node/npm is recommended for HTTPS and mobile camera access; Deno fallback serves HTTP, which still permits camera access on localhost. If Vite shows a self-signed certificate warning, accept it for local development.
+
+### Accounts and password recovery
+
+LumiPest supports account creation with a username, email address, and password, followed by sign-in and sign-out. Accounts, scan history, and feedback are stored in SQLite at `backend/lumipest_users.sqlite3` by default; set `LUMIPEST_AUTH_DB` to choose a persistent database location. Docker Compose mounts `./data` for this database. For Hugging Face Spaces, enable persistent storage mounted at `/data`. Passwords are salted and hashed. Set `LUMIPEST_AUTH_SECRET` to a long, private random value before deployment; the development fallback is not suitable for production.
+
+Password recovery sends a single-use link that expires after 30 minutes. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `SMTP_USER`, `SMTP_PASSWORD`, and `FRONTEND_URL` for delivery. During local development without SMTP, the reset link is printed in the backend terminal. Production mode (`APP_ENV=production`) requires SMTP configuration.
 
 ### Option 1: Docker Compose (Recommended)
 

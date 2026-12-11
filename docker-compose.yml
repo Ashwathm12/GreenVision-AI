@@ -8,9 +8,11 @@ services:
     volumes:
       - ./models:/models
       - ./review:/app/review
+      - ./data:/data
     environment:
       - MODELS_DIR=/models
       - MODEL_CONFIG_PATH=/models/config.yaml
+      - LUMIPEST_AUTH_DB=/data/lumipest_users.sqlite3
       - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
     restart: unless-stopped
 

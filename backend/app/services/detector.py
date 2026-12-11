@@ -73,7 +73,7 @@ def classify_lighting(image: Image.Image) -> tuple[LightingLabel, float]:
 
 
 def decode_and_resize_image(raw_bytes: bytes, target_max_side: int = MAX_IMAGE_SIDE) -> Image.Image:
-    """Validate uploaded bytes, normalize EXIF orientation, convert to RGB, and resize to 640px max side."""
+    """Validate image bytes, normalize orientation, and resize to the configured max side."""
     if not raw_bytes:
         raise InvalidImageError("Uploaded file is empty.")
 
@@ -323,7 +323,7 @@ class DetectorService:
         lighting_label: LightingLabel,
         mean_brightness: float,
     ) -> PredictResponse:
-        """Run a loaded YOLO11 model on a preprocessed 640px image."""
+        """Run a loaded YOLO model on the normalized field image."""
         t0 = time.perf_counter()
         beetle_detector = loaded.config.key == "beetle"
         # The beetle checkpoint was trained with ordinary single-scale prediction;
@@ -331,9 +331,9 @@ class DetectorService:
         results = loaded.model.predict(
             source=img_np,
             conf=conf,
-            # Upscale the already 640px-normalized image internally for small
-            # beetles and larvae; boxes are still returned in 640px image coords.
-            imgsz=960 if beetle_detector else MAX_IMAGE_SIDE,
+            # Upscale the normalized image internally for small
+            # beetles and larvae; boxes retain normalized image coordinates.
+            imgsz=1280 if beetle_detector else MAX_IMAGE_SIDE,
             augment=not beetle_detector,
             iou=0.3 if beetle_detector else 0.6,
             max_det=500,
@@ -402,10 +402,73 @@ class DetectorService:
         loaded = self.get_model(model_key)
         image = decode_and_resize_image(raw_bytes, MAX_IMAGE_SIDE)
         lighting_label, mean_brightness = classify_lighting(image)
-        # Ultralytics treats NumPy input as OpenCV BGR. Passing RGB here causes
-        # washed/swapped colors during inference on some versions.
+        # Ultralytics treats NumPy input as OpenCV BGR. Convert the normalized
+        # RGB image to BGR before passing the array to the predictor.
         img_np = np.asarray(image)[:, :, ::-1].copy()
         return self._run_inference(image, img_np, loaded, conf, lighting_label, mean_brightness)
+
+    def predict_all(self, raw_bytes: bytes, conf: float = 0.05) -> PredictResponse:
+        """Run each loaded detector and merge overlapping boxes into one result."""
+        image = decode_and_resize_image(raw_bytes, MAX_IMAGE_SIDE)
+        lighting_label, mean_brightness = classify_lighting(image)
+        img_np = np.asarray(image)[:, :, ::-1].copy()
+        # Include specialized beetle weights and the broad IP102 detector. GAN
+        # and baseline may point to the same fallback checkpoint, so skip exact
+        # duplicate weight paths while still allowing separately trained weights.
+        candidates: list[LoadedModel] = []
+        seen_weights: set[str] = set()
+        preferred = ["beetle", "baseline", "gan"]
+        ordered_keys = [key for key in preferred if key in self.loaded_models]
+        ordered_keys += [key for key in self.loaded_models if key not in ordered_keys]
+        for key in ordered_keys:
+            loaded = self.loaded_models[key]
+            resolved = str(Path(loaded.resolved_weights).resolve()).casefold()
+            if resolved in seen_weights:
+                continue
+            seen_weights.add(resolved)
+            candidates.append(loaded)
+
+        outputs = []
+        for model in candidates:
+            # Retain weak specialist candidates for the ensemble, then apply
+            # the user's threshold uniformly after collecting each model.
+            model_conf = min(conf, 0.01) if model.config.key == "beetle" else conf
+            outputs.append(self._run_inference(image, img_np, model, model_conf, lighting_label, mean_brightness))
+        all_detections = [det for output in outputs for det in output.detections]
+        # Confidence-ranked suppression avoids counting the same insect twice
+        # when separate specialist and general models agree on its location.
+        kept: list[DetectionItem] = []
+        all_detections = [det for det in all_detections if det.confidence >= conf]
+        for det in sorted(all_detections, key=lambda item: item.confidence, reverse=True):
+            x1, y1, x2, y2 = det.box
+            duplicate = False
+            for prior in kept:
+                px1, py1, px2, py2 = prior.box
+                intersection = max(0, min(x2, px2) - max(x1, px1)) * max(0, min(y2, py2) - max(y1, py1))
+                area_a = max(0, x2 - x1) * max(0, y2 - y1)
+                area_b = max(0, px2 - px1) * max(0, py2 - py1)
+                union = area_a + area_b - intersection
+                if union and intersection / union > 0.48:
+                    duplicate = True
+                    break
+            if not duplicate:
+                kept.append(det)
+
+        return PredictResponse(
+            model="ensemble",
+            model_label="Multi-model pest detector",
+            models_used=[model.config.label for model in candidates],
+            using_placeholder=any(output.using_placeholder for output in outputs),
+            fallback_description="One or more public fallback weights are active. Review each detection visually." if any(output.using_placeholder for output in outputs) else None,
+            annotated_image=encode_png_base64(annotate_detections(image, kept)),
+            detections=kept,
+            pest_count=len(kept),
+            inference_ms=round(sum(output.inference_ms for output in outputs), 2),
+            lighting_label=lighting_label,
+            mean_brightness=mean_brightness,
+            image_width=image.width,
+            image_height=image.height,
+        )
 
     def compare(
         self,

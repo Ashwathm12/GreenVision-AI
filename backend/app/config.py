@@ -26,7 +26,7 @@ DEFAULT_MODELS_DIR = Path(
 )
 DEFAULT_CONFIG_PATH = Path(os.getenv("MODEL_CONFIG_PATH", str(DEFAULT_MODELS_DIR / "config.yaml")))
 
-MAX_IMAGE_SIDE = int(os.getenv("MAX_IMAGE_SIDE", "640"))
+MAX_IMAGE_SIDE = int(os.getenv("MAX_IMAGE_SIDE", "960"))
 MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(15 * 1024 * 1024)))
 LOW_LIGHT_THRESHOLD = float(os.getenv("LOW_LIGHT_THRESHOLD", "85.0"))
 HIGH_LIGHT_THRESHOLD = float(os.getenv("HIGH_LIGHT_THRESHOLD", "170.0"))

@@ -1,6 +1,8 @@
 FROM python:3.11-slim
 
 WORKDIR /app
+ENV LUMIPEST_AUTH_DB=/data/lumipest_users.sqlite3
+RUN mkdir -p /data
 
 # System libraries required by OpenCV / Ultralytics
 RUN apt-get update && apt-get install -y --no-install-recommends \

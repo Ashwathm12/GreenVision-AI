@@ -13,6 +13,8 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import get_cors_origins
 from app.routers.predict import router as predict_router
+from app.routers.auth import router as auth_router
+from app.routers.workspace import router as workspace_router
 from app.services.detector import DetectorService
 
 logging.basicConfig(
@@ -46,6 +48,10 @@ def create_app(detector: DetectorService | None = None) -> FastAPI:
 
     app.include_router(predict_router)
     app.include_router(predict_router, prefix="/api")
+    app.include_router(auth_router)
+    app.include_router(auth_router, prefix="/api")
+    app.include_router(workspace_router)
+    app.include_router(workspace_router, prefix="/api")
     frontend_dist = Path(
         os.getenv(
             "FRONTEND_DIST_DIR",

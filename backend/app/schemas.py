@@ -24,6 +24,7 @@ class DetectionItem(BaseModel):
 class PredictResponse(BaseModel):
     model: str
     model_label: str
+    models_used: list[str] = Field(default_factory=list)
     using_placeholder: bool
     fallback_description: str | None = None
     annotated_image: str = Field(..., description="Base64-encoded PNG image with bounding boxes")

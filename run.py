@@ -10,11 +10,44 @@ import time
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent
+def find_project_root() -> Path:
+    """Find the repository independently of the caller's working directory."""
+    candidates: list[Path] = []
+    configured_root = os.environ.get("GREENVISION_ROOT")
+    if configured_root:
+        candidates.append(Path(configured_root).expanduser())
+
+    # Usually run.py lives in the repository root. Also search the current
+    # directory so the launcher still works if run.py itself was moved/copied.
+    for start in (Path(__file__).resolve().parent, Path.cwd().resolve()):
+        candidates.extend((start, *start.parents))
+
+    for candidate in candidates:
+        root = candidate.resolve()
+        if all(
+            (root / relative).is_file()
+            for relative in (
+                "backend/requirements.txt",
+                "backend/app/main.py",
+                "frontend/package.json",
+            )
+        ):
+            return root
+    raise RuntimeError(
+        "Could not find the Green Vision project folder. Run this file from inside the project, "
+        "or set GREENVISION_ROOT to the project folder."
+    )
+
+
+try:
+    ROOT = find_project_root()
+except RuntimeError as exc:
+    raise SystemExit(str(exc)) from exc
 BACKEND = ROOT / "backend"
 FRONTEND = ROOT / "frontend"
 VENV = BACKEND / ".venv"
 REQUIREMENTS = BACKEND / "requirements.txt"
+NODE_MODULES = FRONTEND / "node_modules"
 
 
 def run_checked(command: list[str], cwd: Path) -> None:
@@ -29,7 +62,7 @@ def ensure_backend() -> Path:
         run_checked([sys.executable, "-m", "venv", str(VENV)], ROOT)
 
     check = subprocess.run(
-        [str(python), "-c", "import fastapi, multipart, PIL, ultralytics, yaml"],
+        [str(python), "-c", "import fastapi, multipart, PIL, ultralytics, yaml, uvicorn"],
         cwd=BACKEND,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -44,20 +77,57 @@ def ensure_backend() -> Path:
 def frontend_command() -> tuple[list[str], bool]:
     npm = shutil.which("npm")
     if npm:
-        if not (FRONTEND / "node_modules").is_dir():
-            run_checked([npm, "install"], FRONTEND)
+        # A directory can exist but still be incomplete after copying/moving.
+        npm_check = subprocess.run(
+            [npm, "ls", "--depth=0"],
+            cwd=FRONTEND,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        if npm_check.returncode != 0:
+            run_checked([npm, "install", "--no-audit", "--no-fund"], FRONTEND)
         return [npm, "run", "dev"], True
 
     deno = shutil.which("deno")
     if deno:
-        print("npm was not found; using Deno to run the Vite package script.", flush=True)
-        if not (FRONTEND / "node_modules").is_dir():
-            run_checked([deno, "install"], FRONTEND)
+        print("npm was not found; using Deno to run Vite.", flush=True)
+        # Deno uses absolute Windows junction targets in node_modules. Detect
+        # and rebuild them if the project folder has moved since installation.
+        if NODE_MODULES.is_dir() and _has_external_node_modules_links():
+            print("Repairing frontend dependencies after the project folder moved...", flush=True)
+            if NODE_MODULES.is_symlink() or getattr(NODE_MODULES, "is_junction", lambda: False)():
+                NODE_MODULES.unlink()
+            else:
+                shutil.rmtree(NODE_MODULES)
+        run_checked([deno, "install", "--frozen", "--node-modules-dir=auto"], FRONTEND)
         # Deno's Node compatibility layer does not implement Vite's TLS server;
         # localhost remains a secure context for browser camera access over HTTP.
-        return [deno, "task", "dev"], False
+        # Vite's default config bundler runs esbuild, which is not compatible
+        # with Deno's Windows permission and path handling. The runner loads
+        # the same config without that extra build step.
+        return [
+            deno,
+            "run",
+            "--allow-all",
+            "--node-modules-dir=auto",
+            "npm:vite",
+            "--configLoader",
+            "runner",
+        ], False
 
     raise RuntimeError("Install Node.js 20+ (npm) or Deno 2+ to run the frontend.")
+
+
+def _has_external_node_modules_links() -> bool:
+    """Return true when dependency links resolve outside this project folder."""
+    frontend_root = FRONTEND.resolve()
+    for item in NODE_MODULES.iterdir():
+        resolved = item.resolve()
+        try:
+            resolved.relative_to(frontend_root)
+        except ValueError:
+            return True
+    return False
 
 
 def stop_processes(processes: list[subprocess.Popen[bytes]]) -> None:

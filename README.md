@@ -75,19 +75,22 @@ Farmers often take pest photos in bad lighting, and normal AI models struggle wi
 ## **UML Diagrams**
 
 ---
-![alt text](outputs/usecase-uml.png)
+### Usecase Diagram:
+<img width="2688" height="1512" alt="usecase diagram" src="https://github.com/user-attachments/assets/0e66bf20-f852-424c-a28f-264f4af8eec7" />
 
 ---
 
 ---
+### Sequence Diagram
+<img width="2688" height="1512" alt="Sequence diagram" src="https://github.com/user-attachments/assets/3c3477da-c7e5-429f-8c90-9fb7369f0d50" />
 
-![alt text](outputs/sequence-uml.png)
 
 ---
 
 ---
+### Class Diagram
+<img width="2560" height="1600" alt="Class diagram" src="https://github.com/user-attachments/assets/6ef7751b-0b30-4789-a8c3-2ee09dee76c0" />
 
-![alt text](outputs/class-uml.png)
 
 ---
 

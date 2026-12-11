@@ -149,7 +149,7 @@ def test_run_seed_sweep_logs_3_seeds_to_mlflow_and_promotes_weights(tmp_path: Pa
         eval_split="test",
         project_dir=runs_dir,
         mlflow_uri=mlruns_dir.as_uri(),
-        experiment_name="LumiPest-Test",
+        experiment_name="Green Vision AI-Test",
         promote_to=promote_path,
         model_factory=_StubYOLO,
     )
@@ -165,7 +165,7 @@ def test_run_seed_sweep_logs_3_seeds_to_mlflow_and_promotes_weights(tmp_path: Pa
 
     # Verify parent + 3 nested child runs exist in MLflow
     mlflow.set_tracking_uri(mlruns_dir.as_uri())
-    exp = mlflow.get_experiment_by_name("LumiPest-Test")
+    exp = mlflow.get_experiment_by_name("Green Vision AI-Test")
     assert exp is not None
     runs_df = mlflow.search_runs(experiment_ids=[exp.experiment_id])
     assert len(runs_df) == 4  # 1 parent sweep run + 3 seed child runs

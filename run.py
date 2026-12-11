@@ -1,4 +1,4 @@
-"""Bootstrap and run the LumiPest API and Vite frontend locally."""
+"""Bootstrap and run the Green Vision AI API and Vite frontend locally."""
 
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def main() -> int:
             raise RuntimeError(f"Frontend exited during startup (exit code {ui.returncode}).")
 
         frontend_url = "https://localhost:5173" if frontend_https else "http://localhost:5173"
-        print(f"\nLumiPest is starting. Open {frontend_url}", flush=True)
+        print(f"\nGreen Vision AI is starting. Open {frontend_url}", flush=True)
         if not frontend_https:
             print("For HTTPS/mobile camera access, install Node.js 20+; Deno fallback runs the Vite dev server over HTTP.", flush=True)
         print("API docs: http://localhost:8000/docs", flush=True)
@@ -116,7 +116,7 @@ def main() -> int:
                     raise RuntimeError(f"{label} stopped (exit code {code}).")
             time.sleep(0.5)
     except KeyboardInterrupt:
-        print("\nStopping LumiPest...", flush=True)
+        print("\nStopping Green Vision AI...", flush=True)
     except (OSError, RuntimeError) as exc:
         print(f"Run failed: {exc}", file=sys.stderr)
         return 1

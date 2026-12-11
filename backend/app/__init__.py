@@ -1,1 +1,1 @@
-"""LumiPest FastAPI backend package."""
+"""Green Vision AI FastAPI backend package."""

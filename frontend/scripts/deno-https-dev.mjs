@@ -40,7 +40,7 @@ for (let i = 0; i < 30; i++) {
   }
 }
 
-console.log(`LumiPest HTTPS dev proxy listening on https://0.0.0.0:5173 -> Vite(:${vitePort}) & API(${proxyTarget})`);
+console.log(`Green Vision AI HTTPS dev proxy listening on https://0.0.0.0:5173 -> Vite(:${vitePort}) & API(${proxyTarget})`);
 
 Deno.serve({ hostname: "0.0.0.0", port: 5173, cert, key }, async (req) => {
   const url = new URL(req.url);

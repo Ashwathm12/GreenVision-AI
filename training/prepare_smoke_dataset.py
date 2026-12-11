@@ -27,7 +27,7 @@ CLASS_NAMES = [
 
 
 def _request(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "LumiPest-training-smoke-check/1.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Green Vision AI-training-smoke-check/1.0"})
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
 
@@ -117,7 +117,7 @@ def prepare(output: Path, per_bucket: int, max_rows: int, use_existing: bool = F
         "Source: Tea-Leaf Disease and Pest Detection Dataset (Project-AgML), "
         "https://huggingface.co/datasets/Project-AgML/tea_leaf_disease_pest_detection\n"
         "License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\n"
-        "Attribution: Project-AgML; derived smoke-test subset prepared by LumiPest. "
+        "Attribution: Project-AgML; derived smoke-test subset prepared by Green Vision AI. "
         "Only records in the source train split were downloaded. Missing brightness "
         "domains were filled with exposure-adjusted copies of train images for smoke testing.\n"
     )

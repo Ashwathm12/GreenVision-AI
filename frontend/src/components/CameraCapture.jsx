@@ -179,7 +179,7 @@ export default function CameraCapture({ onCapture, loading }) {
           setErrorMessage("Could not capture image frame from camera.");
           return;
         }
-        const capturedFile = new File([blob], `lumipest-cam-${Date.now()}.jpg`, {
+        const capturedFile = new File([blob], `green-vision-ai-cam-${Date.now()}.jpg`, {
           type: "image/jpeg",
         });
         onCapture(capturedFile);

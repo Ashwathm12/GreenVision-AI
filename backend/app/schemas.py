@@ -1,4 +1,4 @@
-"""Pydantic schemas for LumiPest API responses."""
+"""Pydantic schemas for Green Vision AI API responses."""
 
 from __future__ import annotations
 

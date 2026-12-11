@@ -1,4 +1,4 @@
-# LumiPest Model Registry Configuration
+# Green Vision AI Model Registry Configuration
 # Swap in your trained weights by placing baseline.pt and gan.pt in /models
 # and updating the paths or display names below if needed.
 # Missing baseline/gan checkpoints fall back to IP102. The default beetle slot
@@ -11,15 +11,15 @@ pretrained_placeholder: pest_yolo11s.pt
 models:
   baseline:
     label: "Baseline Pest Detector"
-    description: "Baseline LumiPest detector; falls back to the IP102 pest detector"
+    description: "Baseline Green Vision AI detector; falls back to the IP102 pest detector"
     weights_path: "baseline.pt"
   gan:
     label: "GAN-Augmented Pest Detector"
-    description: "GAN-augmented LumiPest detector; falls back to the IP102 pest detector"
+    description: "GAN-augmented Green Vision AI detector; falls back to the IP102 pest detector"
     weights_path: "gan.pt"
   beetle:
     label: "Beetle & Larva Detector"
     description: "Single-class beetle detector trained on a public beetle dataset; recognizes beetles and larvae, not exact species."
     weights_path: "beetle.pt"
     fallback_weights_path: "beetle_yolov8.pt"
-    fallback_description: "Public single-class beetle model (YOLOv8), not your trained LumiPest weights. It returns beetle boxes only and does not identify exact species or other pest classes."
+    fallback_description: "Public single-class beetle model (YOLOv8), not your trained Green Vision AI weights. It returns beetle boxes only and does not identify exact species or other pest classes."

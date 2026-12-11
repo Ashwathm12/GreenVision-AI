@@ -1,4 +1,4 @@
-# LumiPest Training & Lighting-Split Evaluation
+# Green Vision AI Training & Lighting-Split Evaluation
 
 Train YOLO11 models on a Roboflow-format dataset across **3 random seeds** (`42`, `123`, `456`), evaluate **mAP50**, **mAP50-95**, **precision**, and **recall** broken down by image lighting condition (**low**, **normal**, **high** based on mean grayscale brightness), and log every run + mean/std summary to **MLflow**.
 

@@ -1,4 +1,4 @@
-"""Pytest tests for LumiPest /predict, /models, and /health endpoints."""
+"""Pytest tests for Green Vision AI /predict, /models, and /health endpoints."""
 
 from __future__ import annotations
 

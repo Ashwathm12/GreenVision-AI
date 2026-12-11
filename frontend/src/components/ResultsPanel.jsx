@@ -20,12 +20,12 @@ export default function ResultsPanel({ result, loading, error }) {
     if (!result?.annotated_image) return;
     const link = document.createElement("a");
     link.href = `data:image/png;base64,${result.annotated_image}`;
-    link.download = `lumipest-${result.model}-${Date.now()}.png`;
+    link.download = `green-vision-ai-${result.model}-${Date.now()}.png`;
     link.click();
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+    <div className="results-panel rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           3. Detection Results
@@ -76,8 +76,8 @@ export default function ResultsPanel({ result, loading, error }) {
 
       {!loading && result && (
         <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50">
+          <div className="results-metrics grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="result-metric rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50">
               <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                 <Bug className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 Pest Count
@@ -87,7 +87,7 @@ export default function ResultsPanel({ result, loading, error }) {
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50">
+            <div className="result-metric rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50">
               <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                 <SunMedium className="h-3.5 w-3.5 text-amber-500" />
                 Detected Lighting
@@ -107,7 +107,7 @@ export default function ResultsPanel({ result, loading, error }) {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50">
+            <div className="result-metric rounded-xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/50">
               <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                 <Clock className="h-3.5 w-3.5 text-sky-500" />
                 Inference Time
@@ -121,7 +121,7 @@ export default function ResultsPanel({ result, loading, error }) {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-950">
+          <div className="result-image overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-950">
             <img
               src={`data:image/png;base64,${result.annotated_image}`}
               alt="Annotated detection result"
@@ -151,7 +151,7 @@ export default function ResultsPanel({ result, loading, error }) {
           {result.using_placeholder && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
               {result.fallback_description ||
-                "A public fallback model is being used instead of your trained LumiPest weights. Confirm detections visually and add your trained model weights for your target classes."}
+                "A public fallback model is being used instead of your trained Green Vision AI weights. Confirm detections visually and add your trained model weights for your target classes."}
             </div>
           )}
 

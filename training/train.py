@@ -100,7 +100,7 @@ def aggregate_seed_reports(seed_reports: list[dict[str, Any]]) -> dict[str, Any]
 def format_sweep_summary_markdown(variant: str, aggregated: dict[str, Any]) -> str:
     """Format 3-seed mean ± std lighting breakdown as Markdown."""
     lines = [
-        f"# LumiPest 3-Seed Summary (`{variant}`)",
+        f"# Green Vision AI 3-Seed Summary (`{variant}`)",
         "",
         f"- **Seeds**: `{aggregated['seeds']}`",
         f"- **Best Seed**: `{aggregated['best_seed']}` (`{aggregated['best_weights']}`)",
@@ -131,7 +131,7 @@ def run_seed_sweep(
     eval_split: str | None = None,
     project_dir: Path | str = Path("training/runs"),
     mlflow_uri: str | None = None,
-    experiment_name: str = "LumiPest-YOLO11",
+    experiment_name: str = "Green Vision AI-YOLO11",
     promote_to: Path | str | None = None,
     model_factory: Callable[[str], Any] = YOLO,
 ) -> dict[str, Any]:
@@ -314,7 +314,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--project", default="training/runs", help="Output runs directory")
     parser.add_argument("--mlflow-uri", default=None, help="MLflow tracking URI (defaults to training/mlruns)")
-    parser.add_argument("--experiment", default="LumiPest-YOLO11", help="MLflow experiment name")
+    parser.add_argument("--experiment", default="Green Vision AI-YOLO11", help="MLflow experiment name")
     parser.add_argument(
         "--promote-to",
         default=None,

@@ -1,5 +1,5 @@
 ---
-title: LumiPest
+title: Green Vision AI
 emoji: 🌱
 colorFrom: green
 colorTo: yellow
@@ -8,11 +8,11 @@ app_port: 7860
 pinned: false
 ---
 
-# LumiPest
+# Green Vision AI
 
 **Illumination-Robust Agricultural Pest Detection using YOLO11**
 
-LumiPest is a full-stack web application built with **FastAPI + Ultralytics YOLO11** on the backend and **React + Vite + Tailwind CSS** on the frontend.
+Green Vision AI is a full-stack web application built with **FastAPI + Ultralytics YOLO11** on the backend and **React + Vite + Tailwind CSS** on the frontend.
 
 ---
 
@@ -78,7 +78,7 @@ Install Python 3.11 or later and either Node.js 20+ (npm) or Deno 2+ before runn
 
 ### Accounts and password recovery
 
-LumiPest supports account creation with a username, email address, and password, followed by sign-in and sign-out. Accounts, scan history, and feedback are stored in SQLite at `backend/lumipest_users.sqlite3` by default; set `LUMIPEST_AUTH_DB` to choose a persistent database location. Docker Compose mounts `./data` for this database. For Hugging Face Spaces, enable persistent storage mounted at `/data`. Passwords are salted and hashed. Set `LUMIPEST_AUTH_SECRET` to a long, private random value before deployment; the development fallback is not suitable for production.
+Green Vision AI supports account creation with a username, email address, and password, followed by sign-in and sign-out. Accounts, scan history, and feedback are stored in SQLite at `backend/lumipest_users.sqlite3` by default; set `LUMIPEST_AUTH_DB` to choose a persistent database location. Docker Compose mounts `./data` for this database. For Hugging Face Spaces, enable persistent storage mounted at `/data`. Passwords are salted and hashed. Set `LUMIPEST_AUTH_SECRET` to a long, private random value before deployment; the development fallback is not suitable for production.
 
 Password recovery sends a single-use link that expires after 30 minutes. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `SMTP_USER`, `SMTP_PASSWORD`, and `FRONTEND_URL` for delivery. During local development without SMTP, the reset link is printed in the backend terminal. Production mode (`APP_ENV=production`) requires SMTP configuration.
 

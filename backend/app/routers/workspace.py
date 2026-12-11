@@ -116,4 +116,4 @@ def submit_feedback(body: FeedbackCreate, user: dict = Depends(current_user)):
     init_workspace_db()
     with workspace_connection() as db:
         db.execute("INSERT INTO feedback(user_id,created_at,category,subject,message) VALUES(?,?,?,?,?)", (user["id"], datetime.now(timezone.utc).isoformat(), body.category, body.subject.strip(), body.message.strip()))
-    return {"message": "Thank you. Your message has been saved for the LumiPest project team."}
+    return {"message": "Thank you. Your message has been saved for the Green Vision AI project team."}

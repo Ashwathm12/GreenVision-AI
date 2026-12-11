@@ -26,6 +26,7 @@ export default function AccountGate({ onSignedIn }) {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const update = (key) => (event) =>
     setForm((value) => ({ ...value, [key]: event.target.value }));
 
@@ -100,7 +101,7 @@ export default function AccountGate({ onSignedIn }) {
           <span className="brand-mark">
             <Bug size={21} />
           </span>{" "}
-          LumiPest
+          Green Vision AI
         </a>
         <div className="story-copy">
           <span className="eyebrow">
@@ -110,7 +111,7 @@ export default function AccountGate({ onSignedIn }) {
             Healthier crops<br />start with <em>clarity.</em>
           </h1>
           <p>
-            Turn field photos into useful pest insights. LumiPest brings
+            Turn field photos into useful pest insights. Green Vision AI brings
             detection, lighting awareness, and a practical workflow into one
             place.
           </p>
@@ -133,13 +134,13 @@ export default function AccountGate({ onSignedIn }) {
       </section>
       <section className="auth-panel">
         <div className="auth-card">
-          <span className="eyebrow">LUMIPEST WORKSPACE</span>
+          <span className="eyebrow">GREEN VISION AI WORKSPACE</span>
           <h2>{title}</h2>
           <p className="auth-subtitle">
             {mode === "login"
               ? "Sign in to continue to your field workspace."
               : mode === "register"
-              ? "Set up your account to start exploring LumiPest."
+              ? "Set up your account to start exploring Green Vision AI."
               : mode === "forgot"
               ? "Enter your account email and we’ll send a secure reset link."
               : "Your reset link is ready. Choose a strong password."}
@@ -221,16 +222,34 @@ export default function AccountGate({ onSignedIn }) {
             )}
             {(mode === "register" || mode === "reset") && (
               <label>
-                Confirm password<input
-                  className={fieldClass}
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={8}
-                  required
-                  value={form.confirm}
-                  onChange={update("confirm")}
-                  placeholder="Enter it again"
-                />
+                Confirm password<span className="input-wrap">
+                  <LockKeyhole size={17} />
+                  <input
+                    className={fieldClass}
+                    type={showConfirm ? "text" : "password"}
+                    autoComplete="new-password"
+                    minLength={8}
+                    required
+                    value={form.confirm}
+                    onChange={update("confirm")}
+                    placeholder="Enter it again"
+                    aria-invalid={Boolean(form.confirm && form.password !== form.confirm)}
+                  />
+                  <button
+                    type="button"
+                    className="password-eye"
+                    onClick={() => setShowConfirm((visible) => !visible)}
+                    aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
+                  >
+                    {showConfirm ? <EyeOff size={17} /> : <Eye size={17} />}
+                  </button>
+                </span>
+                {form.confirm && form.password !== form.confirm && (
+                  <span className="password-mismatch" role="alert">Passwords do not match yet.</span>
+                )}
+                {form.confirm && form.password === form.confirm && (
+                  <span className="password-match" role="status">Passwords match.</span>
+                )}
               </label>
             )}
             {mode === "login" && (
@@ -266,7 +285,7 @@ export default function AccountGate({ onSignedIn }) {
             {mode === "login"
               ? (
                 <>
-                  New to LumiPest?{" "}
+                  New to Green Vision AI?{" "}
                   <button
                     className="text-action"
                     onClick={() => setMode("register")}
@@ -292,7 +311,7 @@ export default function AccountGate({ onSignedIn }) {
           </div>
         </div>
         <span className="auth-copyright">
-          © 2026 LumiPest · Built for better field decisions
+          © 2026 Green Vision AI · Built for better field decisions
         </span>
       </section>
     </main>

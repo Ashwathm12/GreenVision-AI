@@ -10,7 +10,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-logger = logging.getLogger("lumipest.model_assets")
+logger = logging.getLogger("green-vision-ai.model_assets")
 
 # YOLO11s detector fine-tuned for the 102-class IP102 agricultural pest dataset.
 PEST_MODEL_URL = (
@@ -44,10 +44,10 @@ def _ensure_remote_model(destination: Path, url: str, expected_sha256: str) -> P
             return destination
         raise RuntimeError(f"Model checksum mismatch for {destination}; remove it and download again.")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    fd, temporary_name = tempfile.mkstemp(prefix="lumipest-model-", suffix=".download", dir=destination.parent)
+    fd, temporary_name = tempfile.mkstemp(prefix="green-vision-ai-model-", suffix=".download", dir=destination.parent)
     temporary = Path(temporary_name)
     try:
-        request = urllib.request.Request(url, headers={"User-Agent": "LumiPest/1.0"})
+        request = urllib.request.Request(url, headers={"User-Agent": "Green Vision AI/1.0"})
         digest = hashlib.sha256()
         with os.fdopen(fd, "wb") as output, urllib.request.urlopen(request, timeout=60) as response:
             while chunk := response.read(1024 * 1024):
@@ -72,7 +72,7 @@ def _sha256(path: Path) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Download the pinned LumiPest pest-detector fallback.")
+    parser = argparse.ArgumentParser(description="Download the pinned Green Vision AI pest-detector fallback.")
     parser.add_argument("--output", type=Path, default=Path("models") / PEST_MODEL_FILENAME)
     args = parser.parse_args()
     print(ensure_pest_model(args.output))

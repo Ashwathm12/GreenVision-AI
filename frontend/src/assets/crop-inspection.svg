@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Crop inspection illustration</title>
+  <desc id="desc">A colorful crop field with leaves and a small beetle being inspected.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d8f3f2"/><stop offset="1" stop-color="#f8f6d9"/></linearGradient>
+    <linearGradient id="field" x2="0" y2="1"><stop stop-color="#a8d96d"/><stop offset="1" stop-color="#2f824a"/></linearGradient>
+    <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#7acb61"/><stop offset="1" stop-color="#277b48"/></linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <circle cx="1000" cy="100" r="48" fill="#ffd66e"/>
+  <path d="M0 270Q260 175 520 265T1200 230V520H0Z" fill="#c7df87"/>
+  <path d="M0 345Q300 250 600 340T1200 300V520H0Z" fill="url(#field)"/>
+  <g fill="none" stroke="#e4f2a9" stroke-width="9" opacity=".8">
+    <path d="M100 520 380 300M270 520 470 300M480 520 570 310M760 520 690 310M980 520 800 300M1120 520 920 300"/>
+  </g>
+  <g fill="url(#leaf)" stroke="#236d43" stroke-width="5">
+    <path d="M165 405Q45 345 73 270Q185 286 165 405Z"/><path d="M178 404Q145 275 245 228Q281 335 178 404Z"/>
+    <path d="M1030 405Q910 345 938 270Q1050 286 1030 405Z"/><path d="M1043 404Q1010 275 1110 228Q1146 335 1043 404Z"/>
+  </g>
+  <g transform="translate(610 255)">
+    <ellipse cx="0" cy="0" rx="43" ry="31" fill="#263b2c"/><path d="M0-29V29" stroke="#a7d977" stroke-width="4"/>
+    <circle cx="-15" cy="-5" r="5" fill="#f7d55d"/><circle cx="16" cy="9" r="5" fill="#f7d55d"/>
+    <g stroke="#263b2c" stroke-width="6" stroke-linecap="round"><path d="m-28-16-26-21m-4 47-27 8m110-34 27-21m4 47 27 8"/><path d="m-15-27-9-24m40 24 9-24"/></g>
+  </g>
+  <rect x="520" y="153" width="180" height="205" rx="18" fill="none" stroke="#fff" stroke-width="7" opacity=".9"/>
+  <path d="M520 190v-20q0-17 18-17h20m142 0h-20q-17 0-17 17v20M520 320v20q0 18 18 18h20m142 0h-20q-17 0-17-18v-20" fill="none" stroke="#f7c94f" stroke-width="9" stroke-linecap="round"/>
+</svg>

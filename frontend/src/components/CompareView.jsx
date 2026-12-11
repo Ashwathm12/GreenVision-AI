@@ -187,7 +187,7 @@ export default function CompareView({ result, loading, error }) {
             <button
               type="button"
               onClick={() =>
-                downloadBase64Png(baseline.annotated_image, `lumipest-baseline-${Date.now()}.png`)
+                downloadBase64Png(baseline.annotated_image, `green-vision-ai-baseline-${Date.now()}.png`)
               }
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
@@ -197,7 +197,7 @@ export default function CompareView({ result, loading, error }) {
             <button
               type="button"
               onClick={() =>
-                downloadBase64Png(gan.annotated_image, `lumipest-gan-${Date.now()}.png`)
+                downloadBase64Png(gan.annotated_image, `green-vision-ai-gan-${Date.now()}.png`)
               }
               className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
             >

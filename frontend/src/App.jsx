@@ -24,6 +24,7 @@ import ControlsPanel from "./components/ControlsPanel";
 import ImageUpload from "./components/ImageUpload";
 import ResultsPanel from "./components/ResultsPanel";
 import AccountGate from "./components/AccountGate";
+import cropInspectionImage from "./assets/crop-inspection.svg";
 
 export default function App() {
   const [session, setSession] = useState(() => {
@@ -57,6 +58,7 @@ export default function App() {
   const [historyBusy, setHistoryBusy] = useState(false);
   const [historyError, setHistoryError] = useState("");
   const [feedbackState, setFeedbackState] = useState("");
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const apiBase = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "") ||
     "/api";
 
@@ -202,7 +204,7 @@ export default function App() {
               </span>
               <h1>Good to see you, {session.user?.username || "there"}.</h1>
               <p>
-                LumiPest explores how computer vision can help people identify
+                Green Vision AI explores how computer vision can help people identify
                 visible crop pests and review field images with more context.
               </p>
               <button
@@ -213,6 +215,7 @@ export default function App() {
               </button>
             </div>
             <div className="welcome-visual">
+              <img className="welcome-photo" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Sunlit rows of healthy crops" />
               <div className="visual-orbit orbit-one" />
               <div className="visual-orbit orbit-two" />
               <div className="visual-leaf">
@@ -227,24 +230,26 @@ export default function App() {
               <h2>A practical tool for crop health</h2>
             </div>
             <span className="muted-caption">
-              Why we built LumiPest
+              Why we built Green Vision AI
             </span>
           </div>
           <div className="feature-grid">
             <article className="feature-card">
+              <img className="feature-photo project-photo" src={cropInspectionImage} alt="Illustration of crop rows and an insect being inspected" />
               <span className="feature-icon green">
                 <Activity />
               </span>
               <span className="feature-index">01 / DETECT</span>
               <h3>The project</h3>
               <p>
-                Agricultural pests can damage crops and reduce yield. LumiPest
+                Agricultural pests can damage crops and reduce yield. Green Vision AI
                 is a computer vision project that analyzes crop photos to
                 identify visible pest candidates and make image review faster
                 and more accessible.
               </p>
             </article>
             <article className="feature-card">
+              <img className="feature-photo" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=720&q=80" alt="Fresh produce growing in a field" />
               <span className="feature-icon gold">
                 <Sparkles />
               </span>
@@ -258,6 +263,7 @@ export default function App() {
               </p>
             </article>
             <article className="feature-card">
+              <img className="feature-photo" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=720&q=80" alt="Agricultural field ready for inspection" />
               <span className="feature-icon blue">
                 <ShieldCheck />
               </span>
@@ -271,6 +277,21 @@ export default function App() {
               </p>
             </article>
           </div>
+          <section className="home-story-section">
+            <div className="home-story-copy">
+              <span className="eyebrow"><Leaf size={14} /> WHY PEST MONITORING MATTERS</span>
+              <h2>Small signs in a field can make a big difference.</h2>
+              <p>From leafy vegetables to fruit and grain crops, plants face many kinds of pests. Beetles, aphids, caterpillars, and other insects can hide under leaves or blend into busy backgrounds. A quick walk through a field can miss early signs, especially when there are many plants to check.</p>
+              <p>Green Vision AI helps turn a crop photo into a focused place to start looking. It highlights possible pest locations, names the model's candidate classes, and shows confidence scores so a person can inspect the image more closely.</p>
+              <p>Think of each result as a visual aid: lighting, camera focus, crop variety, and the model's training data all affect what it can recognize. Your own observation remains an important part of deciding what to do next.</p>
+              <div className="pest-chips"><span>Beetles</span><span>Aphids</span><span>Caterpillars</span><span>Leaf pests</span></div>
+            </div>
+            <figure className="home-story-image"><img src={cropInspectionImage} alt="Crop rows with a beetle highlighted for closer inspection" /><figcaption>Illustration: a photo helps direct attention to a possible pest.</figcaption></figure>
+          </section>
+          <section className="journey-card">
+            <div><span className="eyebrow">A SIMPLE REVIEW FLOW</span><h2>From field photo to informed follow-up</h2><p>Each step makes the model's suggestion easier to understand and verify.</p></div>
+            <div className="journey-steps"><div><span><b>01</b><i style={{ width: "34%" }} /></span><strong>Capture</strong><small>Choose a clear crop image</small></div><div><span><b>02</b><i style={{ width: "67%" }} /></span><strong>Review</strong><small>Inspect boxes and scores</small></div><div><span><b>03</b><i style={{ width: "100%" }} /></span><strong>Follow up</strong><small>Save useful observations</small></div></div>
+          </section>
           <div className="home-lower">
             <div className="lower-card">
               <span className="eyebrow">GETTING STARTED</span>
@@ -291,7 +312,7 @@ export default function App() {
               <span className="eyebrow">OUR AIM</span>
               <h3>Support careful crop monitoring</h3>
               <p>
-                LumiPest is a learning and decision-support project. We want to
+                Green Vision AI is a learning and decision-support project. We want to
                 make image-based pest inspection more understandable, while
                 keeping human observation at the center.
               </p>
@@ -311,12 +332,12 @@ export default function App() {
           </p>
           <div className="product-hero">
             <div>
-              <span className="eyebrow">LUMIPEST DETECTION WORKFLOW</span>
+              <span className="eyebrow">GREEN VISION AI DETECTION WORKFLOW</span>
               <h2>
                 Computer vision<br />for crop inspection.
               </h2>
               <p>
-                LumiPest combines object detection models, image preparation,
+                Green Vision AI combines object detection models, image preparation,
                 confidence scoring, and brightness estimation to support
                 agricultural pest image review.
               </p>
@@ -328,6 +349,7 @@ export default function App() {
               </button>
             </div>
             <div className="product-graphic">
+              <img className="product-photo" src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=700&q=85" alt="Macro view of a small insect on a leaf" />
               <div className="scan-frame">
                 <Leaf size={62} />
                 <i />
@@ -340,6 +362,7 @@ export default function App() {
           </div>
           <div className="feature-grid product-grid">
             <article className="feature-card">
+              <img className="feature-photo" src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=720&q=80" alt="Insect among crop leaves" />
               <h3>YOLO object detection</h3>
               <p>
                 The project can load a beetle-focused YOLOv8 checkpoint and
@@ -348,6 +371,7 @@ export default function App() {
               </p>
             </article>
             <article className="feature-card">
+              <img className="feature-photo" src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=720&q=80" alt="Leaf texture under natural light" />
               <h3>Image processing</h3>
               <p>
                 Images are orientation-corrected, converted to RGB, and resized
@@ -356,6 +380,7 @@ export default function App() {
               </p>
             </article>
             <article className="feature-card">
+              <img className="feature-photo" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=720&q=80" alt="Field rows viewed from above" />
               <h3>Brightness and outputs</h3>
               <p>
                 A grayscale brightness estimate gives low, normal, or high
@@ -364,6 +389,11 @@ export default function App() {
               </p>
             </article>
           </div>
+          <section className="product-detail-section">
+            <div className="product-detail-copy"><span className="eyebrow">WHAT YOU GET BACK</span><h2>Suggestions you can inspect, not just a label.</h2><p>After a scan, the annotated image brings candidate locations forward. The results panel pairs that view with class names, confidence scores, lighting context, and processing details.</p><p>That context can help you compare observations over time and decide which parts of a field image deserve a closer look. Green Vision AI is designed to support review; it does not replace field expertise or confirm that a crop is healthy.</p><div className="product-stat-row"><div><strong>102</strong><span>categories in the configured broad fallback</span></div><div><strong>3</strong><span>lighting labels: low, normal, high</span></div><div><strong>4</strong><span>useful output details shown per scan</span></div></div></div>
+            <div className="sample-output-card"><div className="sample-output-top"><span>ILLUSTRATIVE SCAN OUTPUT</span><span className="sample-pill">Example</span></div><div className="sample-output-image"><img src={cropInspectionImage} alt="Illustrative annotated crop image"/><span className="sample-box"><b>Possible pest</b><small>Review candidate</small></span></div><div className="sample-output-metrics"><span><i className="sample-dot green-dot"/>Location highlighted</span><span><i className="sample-dot gold-dot"/>Confidence for review</span></div><small className="sample-note">Illustration only. Actual detections depend on the selected model and image.</small></div>
+          </section>
+          <section className="product-flow-panel"><div><span className="eyebrow">THE ANALYSIS PATH</span><h2>Four clear stages behind a scan</h2><p>Each stage adds context that helps make the final result easier to review.</p></div><div className="flow-bars"><div><span>Prepare image</span><i><b style={{ width: "30%" }}/></i></div><div><span>Find candidates</span><i><b style={{ width: "54%" }}/></i></div><div><span>Score and classify</span><i><b style={{ width: "76%" }}/></i></div><div><span>Review annotated output</span><i><b style={{ width: "100%" }}/></i></div></div></section>
           <div className="section-heading product-section-heading">
             <div>
               <span className="eyebrow">MODELS AND METHODS</span>
@@ -403,6 +433,31 @@ export default function App() {
       );
     }
     if (activePage === "Results") {
+      const rangeDays = historyPeriod === "day" ? 1 : historyPeriod === "month" ? 30 : 7;
+      const usageBuckets = Array.from({ length: rangeDays }, (_, index) => {
+        const date = new Date();
+        date.setHours(0, 0, 0, 0);
+        date.setDate(date.getDate() - (rangeDays - index - 1));
+        const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+        const scans = historyRows.filter((scan) => {
+          const scannedAt = new Date(scan.created_at);
+          return `${scannedAt.getFullYear()}-${scannedAt.getMonth()}-${scannedAt.getDate()}` === key;
+        }).length;
+        return { date, scans };
+      });
+      const activeDays = usageBuckets.filter((day) => day.scans > 0).length;
+      const totalScans = usageBuckets.reduce((sum, day) => sum + day.scans, 0);
+      const maxScans = Math.max(1, ...usageBuckets.map((day) => day.scans));
+      const modelUsage = historyRows.reduce((usage, scan) => {
+        const scanResult = scan.result || {};
+        const names = scanResult.models_used?.length
+          ? scanResult.models_used
+          : scanResult.baseline || scanResult.gan
+          ? [scanResult.baseline?.model_label || "Baseline", scanResult.gan?.model_label || "GAN"].filter(Boolean)
+          : [scanResult.model_label || scanResult.model || "Model not recorded"];
+        for (const name of new Set(names)) usage[name] = (usage[name] || 0) + 1;
+        return usage;
+      }, {});
       return (
         <>
           <span className="eyebrow">YOUR SCAN DATABASE</span>
@@ -431,6 +486,23 @@ export default function App() {
               ))}
             </div>
           </div>
+          <section className="usage-panel" aria-label="Scan activity chart">
+            <div className="usage-heading">
+              <div><span className="eyebrow">YOUR ACTIVITY</span><h2>Field work at a glance</h2><p>See which days you used Green Vision AI in this time range.</p></div>
+              <div className="usage-totals"><strong>{totalScans}</strong><span>scans</span><strong>{activeDays}</strong><span>active days</span></div>
+            </div>
+            <div className={`usage-chart ${historyPeriod === "day" ? "single-day" : ""}`} role="img" aria-label={`${totalScans} scans across ${activeDays} active days`}>
+              {usageBuckets.map(({ date, scans }) => (
+                <div className="usage-day" key={date.toISOString()} title={`${date.toLocaleDateString()}: ${scans} scans`}>
+                  <span className="usage-count">{scans || ""}</span>
+                  <div className="usage-track"><i style={{ height: `${scans ? Math.max(12, (scans / maxScans) * 100) : 4}%` }} /></div>
+                  <span className="usage-label">{historyPeriod === "month" ? date.toLocaleDateString(undefined, { day: "numeric" }) : date.toLocaleDateString(undefined, { weekday: "short" })}</span>
+                </div>
+              ))}
+            </div>
+            {Object.keys(modelUsage).length > 0 && <div className="usage-models"><strong>Models used</strong>{Object.entries(modelUsage).map(([name, count]) => <span key={name}>{name}<b>{count} {count === 1 ? "scan" : "scans"}</b></span>)}</div>}
+            {!totalScans && <p className="usage-empty">Your scan activity will appear here after your first analysis.</p>}
+          </section>
           {historyError && (
             <p className="form-message form-error">{historyError}</p>
           )}
@@ -535,14 +607,14 @@ export default function App() {
         <span className="eyebrow">PROJECT SUPPORT</span>
         <h1 className="page-title">Contact us</h1>
         <p className="page-lead">
-          Report a bug, share feedback, or ask a question about LumiPest.
+          Report a bug, share feedback, or ask a question about Green Vision AI.
         </p>
         <div className="contact-layout">
           <div className="contact-note">
             <span className="feature-icon green">
               <MessageSquare size={18} />
             </span>
-            <h2>Help us improve LumiPest</h2>
+            <h2>Help us improve Green Vision AI</h2>
             <p>
               Your feedback helps us improve the workflow, explain model
               behavior, and make the project more useful for crop image review.
@@ -693,7 +765,7 @@ export default function App() {
             <BugIcon />
           </span>
           <span>
-            LumiPest<small>FIELD INTELLIGENCE</small>
+            Green Vision AI<small>FIELD INTELLIGENCE</small>
           </span>
         </a>
         <div className="workspace-label">WORKSPACE</div>
@@ -741,7 +813,7 @@ export default function App() {
         <header className="workspace-top">
           <div>
             <span className="top-crumb">
-              LUMIPEST <span>/</span> {activePage.toUpperCase()}
+              GREEN VISION AI <span>/</span> {activePage.toUpperCase()}
             </span>
             <span className="top-greeting">Hi, {session.user?.username}</span>
           </div>
@@ -775,13 +847,14 @@ export default function App() {
             >
               {darkMode ? <Sun size={16} /> : <Moon size={16} />}
             </button>
-            <button className="top-user" onClick={signOut}>
+            <button className="top-user" aria-haspopup="menu" aria-expanded={accountMenuOpen} onClick={() => setAccountMenuOpen((open) => !open)}>
               <span className="user-avatar small">
                 {session.user?.username?.[0]?.toUpperCase() || "U"}
               </span>
               {session.user?.username}
               <ChevronDown size={15} />
             </button>
+            {accountMenuOpen && <div className="account-menu" role="menu"><strong>{session.user?.username}</strong><span>{session.user?.email || "Workspace member"}</span><button role="menuitem" onClick={() => { setAccountMenuOpen(false); signOut(); }}><LogOut size={15} /> Sign out</button></div>}
           </div>
         </header>
         <main className="workspace-content">
@@ -885,7 +958,7 @@ export default function App() {
             : renderInfoPage()}
         </main>
         <footer className="workspace-footer">
-          LumiPest · Illumination-aware agricultural pest detection{" "}
+          Green Vision AI · Illumination-aware agricultural pest detection{" "}
           <span>
             Use model outputs as decision support and verify findings in the
             field.

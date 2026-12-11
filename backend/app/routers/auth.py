@@ -92,11 +92,11 @@ def send_reset(email: str, token: str):
     if not host:
         if os.getenv("APP_ENV", "development").lower() == "production":
             raise RuntimeError("SMTP_HOST must be configured to deliver password reset email in production.")
-        print(f"LumiPest password reset link for {email}: {os.getenv('FRONTEND_URL', 'http://localhost:5173')}?reset={token}")
+        print(f"Green Vision AI password reset link for {email}: {os.getenv('FRONTEND_URL', 'http://localhost:5173')}?reset={token}")
         return
     message = EmailMessage()
-    message["Subject"] = "Reset your LumiPest password"
-    message["From"] = os.getenv("SMTP_FROM", "LumiPest <noreply@localhost>")
+    message["Subject"] = "Reset your Green Vision AI password"
+    message["From"] = os.getenv("SMTP_FROM", "Green Vision AI <noreply@localhost>")
     message["To"] = email
     message.set_content(f"Use this one-time link within 30 minutes to reset your password:\n{os.getenv('FRONTEND_URL', 'http://localhost:5173')}?reset={token}")
     with smtplib.SMTP(host, int(os.getenv("SMTP_PORT", "587"))) as smtp:
@@ -147,7 +147,7 @@ def forgot_password(body: ResetRequest):
             send_reset(user["email"], raw)
         except Exception:
             # Keep account enumeration out of the response; operator can inspect mail configuration.
-            print("LumiPest password reset email could not be delivered; check SMTP configuration.")
+            print("Green Vision AI password reset email could not be delivered; check SMTP configuration.")
     return {"message": "If that email belongs to an account, password reset instructions have been sent."}
 
 

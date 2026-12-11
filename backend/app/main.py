@@ -1,4 +1,4 @@
-"""FastAPI entrypoint for LumiPest."""
+"""FastAPI entrypoint for Green Vision AI."""
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def create_app(detector: DetectorService | None = None) -> FastAPI:
         yield
 
     app = FastAPI(
-        title="LumiPest API",
+        title="Green Vision AI API",
         description="Illumination-robust agricultural pest detection powered by YOLO11",
         version="0.1.0",
         lifespan=lifespan,

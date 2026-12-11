@@ -124,7 +124,7 @@ def temporary_subset_yaml(
 ) -> Iterator[Path]:
     """Create a temporary YOLO data.yaml pointing 'val' to a manifest of subset images."""
     source_cfg = load_data_yaml(source_data_yaml)
-    with tempfile.TemporaryDirectory(prefix=f"lumipest_eval_{bucket_name}_") as tmp_dir:
+    with tempfile.TemporaryDirectory(prefix=f"green-vision-ai_eval_{bucket_name}_") as tmp_dir:
         tmp_path = Path(tmp_dir)
         manifest_path = tmp_path / f"{bucket_name}_images.txt"
         manifest_path.write_text(
@@ -162,7 +162,7 @@ def resolved_data_yaml(source_data_yaml: Path) -> Iterator[Path]:
     if "val" not in normalized and "valid" in normalized:
         normalized["val"] = normalized["valid"]
 
-    with tempfile.TemporaryDirectory(prefix="lumipest_data_") as tmp_dir:
+    with tempfile.TemporaryDirectory(prefix="green-vision-ai_data_") as tmp_dir:
         out_yaml = Path(tmp_dir) / "data.yaml"
         out_yaml.write_text(yaml.safe_dump(normalized, sort_keys=False), encoding="utf-8")
         yield out_yaml

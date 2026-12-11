@@ -220,7 +220,7 @@ def main() -> None:
             # evaluated after all seed training is complete.
             eval_split="val",
             project_dir=args.output / "runs" / code,
-            experiment_name="LumiPest-Illumination-E1-E4",
+            experiment_name="Green Vision AI-Illumination-E1-E4",
         )
         test_seed_reports = []
         for seed_result in run_result["seeds"]:
@@ -236,7 +236,7 @@ def main() -> None:
             test_seed_reports.append({"seed": seed_result["seed"], "best_weights": seed_result["best_weights"], "eval": test_report})
         test_aggregate = aggregate_seed_reports(test_seed_reports)
         mlflow.set_tracking_uri((Path(__file__).resolve().parent / "mlruns").as_uri())
-        mlflow.set_experiment("LumiPest-Illumination-E1-E4-Test")
+        mlflow.set_experiment("Green Vision AI-Illumination-E1-E4-Test")
         with mlflow.start_run(run_name=f"{code}_{args.eval_split}_evaluation"):
             mlflow.log_params({"experiment": code, "description": description, "split": args.eval_split,
                                "seeds": ",".join(str(seed) for seed in args.seeds)})

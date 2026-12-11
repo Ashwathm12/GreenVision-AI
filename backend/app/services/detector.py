@@ -40,7 +40,7 @@ from app.services.model_assets import (
     ensure_pest_model,
 )
 
-logger = logging.getLogger("lumipest.detector")
+logger = logging.getLogger("green-vision-ai.detector")
 
 
 class InvalidImageError(ValueError):

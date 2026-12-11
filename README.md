@@ -141,21 +141,27 @@ Compares the Beetle detector and the IP102 pest detector on 9 sample images. The
 ---
 
 ## **Results and Impact**
-LifeTrack enhances overall health awareness by providing users with meaningful insights about their daily habits and long-term behavior patterns.
-
-With visual trend analysis and weekly predictions, users can make informed lifestyle adjustments.  
-The system supports goal tracking, encourages healthier routines, and simplifies wellness monitoring—integrating technology seamlessly into daily health management.
-
-This project demonstrates the growing potential of AI in personal healthcare and future smart-wellness applications.
+Green Vision AI helps users find possible crop pests in photos quickly and review the results with confidence.
+With annotated detection boxes, confidence scores, and automatic lighting checks (low, normal, or high), users can decide which parts of a field image need a closer look.
+The system supports model comparison, scan history, and activity tracking. It also works on both desktop and mobile cameras, which makes pest monitoring simple and accessible for farmers and students.
+This project demonstrates the growing potential of AI in smart agriculture and future precision-farming applications.
 
 ---
 
 ## **References**
-A Review of the Role of Artificial Intelligence in Healthcare
-     Ahmed Al Kuwaiti 1,*, Khalid Nazer 2,3, Abdullah Al-Reedy 4, Shaher Al-Shehri 5, Afnan Al-Muhanna 6,7, Arun Vijay Subbarayalu 8, Dhoha Al Muhanna 9, Fahad A Al-Muhanna 10,11
-
-
-Artificial Intelligence and Machine Learning Technologies for Personalized Nutrition: A Review
-     by Dimitris Tsolakidis,Lazaros P. Gymnopoulos and Kosmas Dimitropoulos
+- IP102: A Large-Scale Benchmark Dataset for Insect Pest Recognition
+  Xiaoping Wu, Chi Zhan, Yu-Kun Lai, Ming-Ming Cheng, Jufeng Yang
+- Deep Learning in Agriculture: A Survey
+  Andreas Kamilaris, Francesc X. Prenafeta-Boldú
+- Machine Learning in Agriculture: A Review
+  Konstantinos G. Liakos, Patrizia Busato, Dimitrios Moshou, Simon Pearson, Dionysis Bochtis
+- Using Deep Learning for Image-Based Plant Disease Detection
+  Sharada P. Mohanty, David P. Hughes, Marcel Salathé
+- Unpaired Image-to-Image Translation Using Cycle-Consistent Adversarial Networks
+  Jun-Yan Zhu, Taesung Park, Phillip Isola, Alexei A. Efros
+- A Survey on Image Data Augmentation for Deep Learning
+  Connor Shorten, Taghi M. Khoshgoftaar
+- YOLOv11: An Overview of the Key Architectural Enhancements
+  Rahima Khanam, Muhammad Hussain
 
 ---

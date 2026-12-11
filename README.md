@@ -16,7 +16,7 @@ LumiPest is a full-stack web application built with **FastAPI + Ultralytics YOLO
 
 ---
 
-## Project Struct
+## Project Structure
 
 ```text
 pest dect/

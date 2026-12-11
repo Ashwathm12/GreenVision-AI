@@ -65,7 +65,8 @@ Farmers often take pest photos in bad lighting, and normal AI models struggle wi
 
 ## **System Architecture**
 ### **System Architecture Diagram**
-![alt text](outputs/architecture.png)
+<img width="2304" height="1728" alt="architecture diagram" src="https://github.com/user-attachments/assets/74e31ed8-2fc4-418f-aec8-1c2510a82bce" />
+
 
 
 ---
@@ -95,35 +96,46 @@ Farmers often take pest photos in bad lighting, and normal AI models struggle wi
 ## **Output**
 
 
-### **Output 1 – Progress overview**
-![alt text](outputs/progress-over.png)
-Displays daily activity overview, including steps, calories, and sleep patterns.
+### **Output 1 – Home Dashboard**
+<img width="1906" height="905" alt="Screenshot 2026-12-11 153430" src="https://github.com/user-attachments/assets/11489fb7-bd9b-4d73-a22c-3ea7a467a7e2" />
 
-### **Output 2 - Calorie intake & macros**
+Shows a welcome screen with a personalized greeting, a short project overview (Detect, Understand, Review), and an "Open pest detector" button.
 
-![alt text](outputs/calorie-macros.png)
-Displays the calorie intake and macros distribution.
+### **Output 2 – Pest Detector (Upload & Settings)**
+<img width="1877" height="902" alt="Screenshot 2026-12-11 153444" src="https://github.com/user-attachments/assets/964bfaff-4e1d-4007-b32b-1bd8a9932ee2" />
 
-
-### **Output 3 – Prediction & Recommendations**
-![alt text](outputs/prediction.png)
-Shows AI-based predictions for the next 7 days along with personalized suggestions.
+Shows the detection page with image upload (drag and drop or camera), a confidence threshold control, and the "Run Pest Detection" button. The Single and Compare modes are at the top.
 
 
-### **Output 4 - Goals & achieved targets**
-![alt text](outputs/goals.png)
-Shows the goals and achieved targets to keep and stay focused
+### **Output 3 – Single-Model Detection Result (Beetle Detection)**
+<img width="1150" height="861" alt="Screenshot 2026-12-11 014856" src="https://github.com/user-attachments/assets/b97599ec-108d-4c98-9849-7db9ce6b3462" />
+
+Shows beetles detected in a leaf image. The results include pest count (7), detected lighting (Normal, 121/255), inference time (147.6 ms), boxes with confidence percentages, and a table of class, confidence and bounding-box coordinates.
 
 
-### **Output 5 - Personalized recommendations**
-![alt text](outputs/AI-insights.png)
-Shows and fetch the values from the macros and calories and suggest the recommendations based on the values
+### **Output 4 – Multi-Model Detection Result (Aphids Detection)**
+<img width="785" height="747" alt="Screenshot 2026-12-11 144047" src="https://github.com/user-attachments/assets/05b3383a-ef8a-4ba4-ba08-9ef8b1ba6a6a" />
+
+Shows aphids detected by the Beetle & Larva and Baseline detectors together. The results include pest count (9), lighting, inference time, labeled boxes, and a table sorted by confidence. A warning notes that public fallback weights are active.
+
+
+### **Output 5 – Product Page**
+<img width="1881" height="910" alt="Screenshot 2026-12-11 153459" src="https://github.com/user-attachments/assets/eed42a29-7126-4b3c-b92a-9359c1079fdd" />
+
+Shows what users get from a scan: annotated images, class names, confidence scores and lighting context. It also shows key figures (102 categories, 3 lighting labels, 4 output details) and the four analysis stages (Prepare image, Find candidates, Score and classify, Review annotated output).
+
+### **Output 6 – Results & Scan History**
+<img width="1906" height="928" alt="Screenshot 2026-12-11 153515" src="https://github.com/user-attachments/assets/5fb92813-bd19-4dc7-8171-7e865473e909" />
+
+Shows a weekly activity chart (3 scans in one active day), the models used, and a history of past scans. Each entry has a thumbnail, time, lighting, brightness, detection count and a delete option.
 
 
 ---
 
-## **Prediction Accuracy**
-![alt text](outputs/overall_performance.png)
+## Model Comparison Chart (Smoke-Sample Inference)
+<img width="1090" height="407" alt="Screenshot 2026-12-11 154247" src="https://github.com/user-attachments/assets/b575af8f-33fa-4b32-b4fd-55d798c3839a" />
+
+Compares the Beetle detector and the IP102 pest detector on 9 sample images. The chart covers detections per image (1.1 vs 0.4), mean confidence (11.6% vs 14.0%) and CPU inference time (80.3 ms vs 213.7 ms).
 
 
 ---
